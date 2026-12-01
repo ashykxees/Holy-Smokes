@@ -5,19 +5,19 @@
 //        or "" to show the built-in basketball graphic.
 // ============================================================
 const TIPOFF = {
-  start: "2026-12-04T15:30:00-05:00",
-  end: "2026-12-05T19:00:00-05:00",
+  start: "2026-12-11T15:30:00-05:00",
+  end: "2026-12-12T19:00:00-05:00",
   logo: "",
   days: [
     {
       day: "Friday",
-      date: "December 4",
+      date: "December 11",
       time: "Tip-off at 3:30 PM",
       description: "Opening round. We fire up the smoker the moment the first ball goes up.",
     },
     {
       day: "Saturday",
-      date: "December 5",
+      date: "December 12",
       time: "All day until around 7:00 PM",
       description: "Championship Saturday. Grab a plate between games and stay for the finals.",
     },

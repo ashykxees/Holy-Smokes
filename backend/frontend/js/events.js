@@ -28,7 +28,7 @@ const EVENTS = [
   },
   {
     title: "Tip-Off: DC Invitational Basketball Tournament",
-    date: "2026-12-04",
+    date: "2026-12-11",
     time: "Starts 3:30 PM",
     location: "Delaware County Christian School",
     description: "Day one of the DC Invitational. We're serving student made BBQ courtside all weekend.",
@@ -36,7 +36,7 @@ const EVENTS = [
   },
   {
     title: "Tip-Off: Championship Saturday",
-    date: "2026-12-05",
+    date: "2026-12-12",
     time: "Until around 7:00 PM",
     location: "Delaware County Christian School",
     description: "Grab a plate between games and stay for the finals.",

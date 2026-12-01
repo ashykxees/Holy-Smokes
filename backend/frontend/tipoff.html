@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tip-Off | Holy Smokes BBQ Team</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/css/styles.css?v=10">
+  <style>
+    :root {
+      --hoop: #E8711C;
+      --hoop-dark: #C75A0E;
+    }
+
+    .text-hoop {
+      color: var(--hoop);
+    }
+
+    .tipoff-hero {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(62, 91, 51, 0.55) 0%, transparent 60%),
+        linear-gradient(180deg, var(--hs-black) 0%, #1c241a 100%);
+    }
+
+    .court-lines {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      color: rgba(232, 113, 28, 0.13);
+    }
+
+    .tipoff-glow {
+      position: absolute;
+      left: 50%;
+      top: 38%;
+      width: 640px;
+      height: 640px;
+      transform: translate(-50%, -50%);
+      background: radial-gradient(circle, rgba(232, 113, 28, 0.18) 0%, transparent 65%);
+      pointer-events: none;
+    }
+
+    .ball-wrap {
+      position: relative;
+      width: 100%;
+      height: 100%;
+    }
+
+    .ball {
+      position: absolute;
+      left: 12%;
+      top: 22%;
+      width: 76%;
+      height: 76%;
+      animation: dribble 1.6s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+      filter: drop-shadow(0 10px 24px rgba(232, 113, 28, 0.35));
+    }
+
+    .ball-shadow {
+      position: absolute;
+      left: 50%;
+      bottom: -6%;
+      width: 50%;
+      height: 8%;
+      transform: translateX(-50%);
+      border-radius: 50%;
+      background: rgba(0, 0, 0, 0.55);
+      filter: blur(4px);
+      animation: shadow 1.6s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+    }
+
+    .smoke-wisps {
+      position: absolute;
+      left: 20%;
+      top: -12%;
+      width: 60%;
+      color: rgba(245, 243, 234, 0.7);
+    }
+
+    .wisp {
+      animation: rise 2.6s ease-in-out infinite;
+      opacity: 0;
+    }
+
+    .wisp-2 {
+      animation-delay: 0.9s;
+    }
+
+    .wisp-3 {
+      animation-delay: 1.8s;
+    }
+
+    @keyframes dribble {
+      0%, 100% { transform: translateY(-10%); }
+      50% { transform: translateY(6%); }
+    }
+
+    @keyframes shadow {
+      0%, 100% { transform: translateX(-50%) scale(0.7); opacity: 0.5; }
+      50% { transform: translateX(-50%) scale(1); opacity: 0.9; }
+    }
+
+    @keyframes rise {
+      0% { transform: translateY(10px); opacity: 0; }
+      40% { opacity: 0.8; }
+      100% { transform: translateY(-14px); opacity: 0; }
+    }
+
+    .scoreboard {
+      background: linear-gradient(180deg, #0d0e0c 0%, #151614 100%);
+      border: 2px solid rgba(232, 113, 28, 0.45);
+      border-radius: 1rem;
+      padding: 1.25rem 1rem 1.5rem;
+      box-shadow:
+        0 0 0 6px rgba(50, 74, 42, 0.45),
+        0 20px 50px rgba(0, 0, 0, 0.5);
+    }
+
+    .scoreboard-label {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      font-family: 'Oswald', sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-size: 1rem;
+      color: var(--hs-cream);
+      margin-bottom: 1.25rem;
+    }
+
+    .scoreboard-label .dot {
+      flex-shrink: 0;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--hoop);
+      box-shadow: 0 0 10px var(--hoop);
+    }
+
+    .clock-cell {
+      background: #050605;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 0.6rem;
+      padding: 0.75rem 0.25rem 0.6rem;
+    }
+
+    .clock-digits {
+      font-family: 'Oswald', sans-serif;
+      font-size: 2.5rem;
+      line-height: 1;
+      color: var(--hoop);
+      text-shadow: 0 0 14px rgba(232, 113, 28, 0.6);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .clock-unit {
+      margin-top: 0.5rem;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: #9ca3af;
+    }
+
+    @media (min-width: 640px) {
+      .scoreboard {
+        padding: 1.5rem 1.75rem 1.75rem;
+      }
+
+      .scoreboard-label {
+        font-size: 1.35rem;
+      }
+
+      .clock-cell {
+        padding: 1.1rem 0.5rem 0.9rem;
+      }
+
+      .clock-digits {
+        font-size: 4.25rem;
+      }
+
+      .clock-unit {
+        font-size: 0.75rem;
+      }
+    }
+
+    .btn-hoop {
+      display: inline-block;
+      background: var(--hoop);
+      color: white;
+      font-weight: 700;
+      font-size: 0.875rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.85rem 2rem;
+      border-radius: 0.5rem;
+      transition: background-color 0.2s ease;
+    }
+
+    .btn-hoop:hover {
+      background: var(--hoop-dark);
+    }
+
+    .btn-outline-light {
+      display: inline-block;
+      border: 2px solid white;
+      color: white;
+      font-weight: 700;
+      font-size: 0.875rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.75rem 2rem;
+      border-radius: 0.5rem;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .btn-outline-light:hover {
+      background: white;
+      color: var(--hs-green);
+    }
+
+    .hardwood {
+      height: 14px;
+      background:
+        repeating-linear-gradient(90deg, #d79a5b 0 80px, #c98a4b 80px 160px, #dfa86c 160px 240px),
+        #d79a5b;
+      border-top: 3px solid var(--hoop);
+      border-bottom: 3px solid var(--hs-green);
+    }
+
+    .day-card {
+      position: relative;
+      overflow: hidden;
+      background: white;
+      border: 1px solid #e5e7eb;
+      border-top: 5px solid var(--hoop);
+      border-radius: 0.75rem;
+      padding: 1.75rem;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    }
+
+    .day-card-number {
+      position: absolute;
+      right: 1rem;
+      top: 0.25rem;
+      font-family: 'Oswald', sans-serif;
+      font-size: 5rem;
+      line-height: 1;
+      color: rgba(50, 74, 42, 0.08);
+    }
+
+    .feature-card {
+      background: var(--hs-cream);
+      border-radius: 0.75rem;
+      padding: 1.75rem;
+      border: 1px solid #ebe7d8;
+    }
+
+    .feature-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: var(--hs-green);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1rem;
+      box-shadow: 0 0 0 4px rgba(232, 113, 28, 0.35);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .ball,
+      .ball-shadow,
+      .wisp {
+        animation: none;
+      }
+
+      .wisp {
+        opacity: 0.5;
+      }
+    }
+  </style>
+</head>
+<body class="bg-white text-hs-black">
+  <!-- Announcement bar -->
+  <div class="bg-hs-green text-white text-center text-sm py-2 px-4">
+    <a href="/catering" class="font-semibold hover:underline">Catering is now open!</a>
+  </div>
+
+  <!-- Header -->
+  <header class="sticky top-0 z-50 bg-white border-b border-gray-200">
+    <div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
+      <a href="/" class="block">
+        <div class="font-bold text-lg tracking-tight leading-none font-display">HOLY SMOKES</div>
+        <div class="text-xs text-hs-green tracking-widest uppercase font-semibold">BBQ Team</div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-8">
+        <a href="/" class="text-sm font-semibold text-gray-700 hover:text-hs-green transition">Home</a>
+        <a href="/tipoff" class="text-sm font-semibold text-hs-green transition">Tip-Off</a>
+        <a href="/events" class="text-sm font-semibold text-gray-700 hover:text-hs-green transition">Events</a>
+        <a href="/catering" class="text-sm font-semibold text-gray-700 hover:text-hs-green transition">Catering</a>
+        <a href="/sponsors" class="text-sm font-semibold text-gray-700 hover:text-hs-green transition">Sponsors</a>
+        <a href="/login" class="btn-primary text-sm">Team Portal</a>
+      </nav>
+
+      <button id="menu-btn" class="md:hidden p-2 rounded-lg hover:bg-gray-100" aria-label="Menu">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
+
+    <div id="mobile-menu" class="hidden md:hidden border-t border-gray-200 px-4 py-4 space-y-3">
+      <a href="/" class="block text-sm font-semibold text-gray-700 hover:text-hs-green transition">Home</a>
+      <a href="/tipoff" class="block text-sm font-semibold text-hs-green transition">Tip-Off</a>
+      <a href="/events" class="block text-sm font-semibold text-gray-700 hover:text-hs-green transition">Events</a>
+      <a href="/catering" class="block text-sm font-semibold text-gray-700 hover:text-hs-green transition">Catering</a>
+      <a href="/sponsors" class="block text-sm font-semibold text-gray-700 hover:text-hs-green transition">Sponsors</a>
+      <a href="/login" class="inline-block btn-primary text-sm">Team Portal</a>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="tipoff-hero text-white">
+    <svg class="court-lines" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true">
+      <line x1="600" y1="0" x2="600" y2="600"/>
+      <circle cx="600" cy="300" r="90"/>
+      <circle cx="600" cy="300" r="24"/>
+      <rect x="0" y="190" width="230" height="220"/>
+      <path d="M230 230a70 70 0 0 1 0 140"/>
+      <path d="M0 40h90a260 260 0 0 1 0 520H0"/>
+      <rect x="970" y="190" width="230" height="220"/>
+      <path d="M970 230a70 70 0 0 0 0 140"/>
+      <path d="M1200 40h-90a260 260 0 0 0 0 520h90"/>
+    </svg>
+    <div class="tipoff-glow" aria-hidden="true"></div>
+
+    <div class="relative z-10 max-w-6xl mx-auto px-4 pt-16 pb-20 md:pt-24 md:pb-28 text-center">
+      <div class="relative w-36 h-36 md:w-44 md:h-44 mx-auto mb-8">
+        <img id="tipoff-logo" class="hidden w-full h-full object-contain" alt="DC Invitational Tip-Off logo">
+        <div id="tipoff-ball" class="ball-wrap">
+          <svg class="smoke-wisps" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 60" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" aria-hidden="true">
+            <path class="wisp" d="M40 56c-8-10 6-16 0-28s4-18 0-26"/>
+            <path class="wisp wisp-2" d="M60 56c-8-10 6-16 0-28s4-18 0-26"/>
+            <path class="wisp wisp-3" d="M80 56c-8-10 6-16 0-28s4-18 0-26"/>
+          </svg>
+          <svg class="ball" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true">
+            <circle cx="50" cy="50" r="46" fill="#E8711C"/>
+            <circle cx="50" cy="50" r="46" fill="url(#ball-shade)"/>
+            <g fill="none" stroke="#151614" stroke-width="3.5" stroke-linecap="round">
+              <circle cx="50" cy="50" r="46"/>
+              <line x1="4" y1="50" x2="96" y2="50"/>
+              <line x1="50" y1="4" x2="50" y2="96"/>
+              <path d="M18 17c14 12 14 54 0 66"/>
+              <path d="M82 17c-14 12-14 54 0 66"/>
+            </g>
+            <defs>
+              <radialGradient id="ball-shade" cx="35%" cy="30%" r="75%">
+                <stop offset="0%" stop-color="#fff" stop-opacity="0.25"/>
+                <stop offset="100%" stop-color="#000" stop-opacity="0.25"/>
+              </radialGradient>
+            </defs>
+          </svg>
+          <div class="ball-shadow"></div>
+        </div>
+      </div>
+
+      <p class="uppercase tracking-[0.25em] text-hoop text-xs md:text-sm mb-4 font-bold">DC Invitational Basketball Tournament</p>
+      <h1 class="font-display text-6xl md:text-8xl lg:text-9xl tracking-tight leading-none mb-4">
+        Tip<span class="text-hoop">-</span>Off
+      </h1>
+      <p class="text-lg md:text-2xl font-semibold tracking-widest uppercase text-green-100 mb-6">
+        Fri, Dec 4 &ndash; Sat, Dec 5
+      </p>
+      <p class="text-base md:text-xl text-gray-300 max-w-2xl mx-auto mb-12 leading-relaxed">
+        Holy Smokes is serving courtside all tournament weekend. Low and slow BBQ, smoked by students, right next to the action.
+      </p>
+
+      <!-- Countdown -->
+      <div class="scoreboard max-w-3xl mx-auto">
+        <div class="scoreboard-label">
+          <span class="dot"></span>
+          Taste Our Authentic, Student Made BBQ in...
+          <span class="dot"></span>
+        </div>
+
+        <div id="countdown" class="grid grid-cols-4 gap-2 sm:gap-4">
+          <div class="clock-cell">
+            <div id="cd-days" class="clock-digits">--</div>
+            <div class="clock-unit">Days</div>
+          </div>
+          <div class="clock-cell">
+            <div id="cd-hours" class="clock-digits">--</div>
+            <div class="clock-unit">Hours</div>
+          </div>
+          <div class="clock-cell">
+            <div id="cd-minutes" class="clock-digits">--</div>
+            <div class="clock-unit">Minutes</div>
+          </div>
+          <div class="clock-cell">
+            <div id="cd-seconds" class="clock-digits">--</div>
+            <div class="clock-unit">Seconds</div>
+          </div>
+        </div>
+
+        <div id="countdown-live" class="hidden py-6">
+          <div class="font-display text-4xl md:text-6xl text-hoop mb-2">We're Serving Now</div>
+          <p class="text-gray-300">Find the smoke at the DC concession stand. Limited stock, so don't wait for the buzzer.</p>
+        </div>
+
+        <div id="countdown-over" class="hidden py-6">
+          <div class="font-display text-4xl md:text-6xl text-hoop mb-2">That's the Final Buzzer</div>
+          <p class="text-gray-300">Thanks for coming out to Tip-Off! See you at the next one.</p>
+        </div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-4 justify-center mt-12">
+        <a href="#schedule" class="btn-hoop">See the Schedule</a>
+        <a href="https://www.instagram.com/holy.smokes26/" target="_blank" rel="noopener" class="btn-outline-light">Follow on Instagram</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Hardwood stripe -->
+  <div class="hardwood" aria-hidden="true"></div>
+
+  <!-- Schedule -->
+  <section id="schedule" class="py-16 md:py-24 bg-hs-cream scroll-mt-20">
+    <div class="max-w-5xl mx-auto px-4">
+      <div class="text-center mb-12">
+        <p class="uppercase tracking-[0.2em] text-hoop text-sm font-bold mb-3">Tournament Weekend</p>
+        <h2 class="text-4xl md:text-5xl font-display mb-3">Game Days</h2>
+        <p class="text-gray-700">Delaware County Christian School &bull; Newtown Square, PA</p>
+      </div>
+      <div id="tipoff-days" class="grid md:grid-cols-2 gap-6"></div>
+    </div>
+  </section>
+
+  <!-- Why stop by -->
+  <section class="py-16 md:py-24 bg-white">
+    <div class="max-w-6xl mx-auto px-4">
+      <div class="text-center mb-12">
+        <p class="uppercase tracking-[0.2em] text-hoop text-sm font-bold mb-3">Courtside BBQ</p>
+        <h2 class="text-4xl md:text-5xl font-display">Why Stop By</h2>
+      </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
+          </div>
+          <h3 class="font-display text-xl mb-2">Smoked Low &amp; Slow</h3>
+          <p class="text-gray-700 leading-relaxed">Real wood smoke, hours on the pit. No shortcuts, no microwaves.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+          </div>
+          <h3 class="font-display text-xl mb-2">Student Made</h3>
+          <p class="text-gray-700 leading-relaxed">Every plate is prepped, smoked, and served by the Holy Smokes student team.</p>
+        </div>
+        <div class="feature-card sm:col-span-2 lg:col-span-1">
+          <div class="feature-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M4.93 4.93c4.08 2.38 5.5 9.75 0 14.14"/><path d="M19.07 4.93c-4.08 2.38-5.5 9.75 0 14.14"/><line x1="2" y1="12" x2="22" y2="12"/></svg>
+          </div>
+          <h3 class="font-display text-xl mb-2">Halftime Ready</h3>
+          <p class="text-gray-700 leading-relaxed">Grab a plate between games. Limited stock each day, so come early.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="bg-hs-forest text-white">
+    <div class="max-w-4xl mx-auto px-4 py-14 md:py-16 text-center">
+      <h2 class="font-display text-3xl md:text-4xl mb-3">Want Holy Smokes at Your Event?</h2>
+      <p class="text-green-100 mb-8">We cater team dinners, parties, and school events.</p>
+      <a href="/catering" class="btn-hoop">Request Catering</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-hs-black text-white py-10">
+    <div class="max-w-6xl mx-auto px-4 flex flex-col md:flex-row items-center justify-between gap-6">
+      <div>
+        <div class="font-bold tracking-tight leading-none font-display">HOLY SMOKES</div>
+        <div class="text-xs text-gray-400 tracking-widest uppercase">BBQ Team</div>
+      </div>
+      <div class="text-sm text-gray-400 text-center md:text-right">
+        <p class="mb-1">Delaware County Christian School &bull; Newtown Square, PA</p>
+        <p class="mb-1"><a href="/" class="hover:text-white transition">Home</a> &bull; <a href="/tipoff" class="hover:text-white transition">Tip-Off</a> &bull; <a href="/events" class="hover:text-white transition">Events</a> &bull; <a href="/catering" class="hover:text-white transition">Catering</a> &bull; <a href="/sponsors" class="hover:text-white transition">Sponsors</a> &bull; <a href="/login" class="hover:text-white transition">Team Portal</a></p>
+        <a href="https://www.instagram.com/holy.smokes26/" target="_blank" rel="noopener" class="inline-flex items-center gap-2 hover:text-hs-green transition">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          Follow us on Instagram
+        </a>
+        <p class="mt-1">
+          <a href="mailto:business@holysmokes.cc" class="inline-flex items-center gap-2 hover:text-hs-green transition">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+            business@holysmokes.cc
+          </a>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const menuBtn = document.getElementById('menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    if (menuBtn && mobileMenu) {
+      menuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+      });
+    }
+  </script>
+  <script src="/js/tipoff.js"></script>
+</body>
+</html>

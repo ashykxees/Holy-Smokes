@@ -29,17 +29,17 @@ const EVENTS = [
   {
     title: "Tip-Off: DC Invitational Basketball Tournament",
     date: "2026-12-11",
-    time: "Starts 3:30 PM",
+    time: "3:00 PM until sellout",
     location: "Delaware County Christian School",
-    description: "Day one of the DC Invitational. We're serving student made BBQ courtside all weekend.",
+    description: "Day one of the DC Invitational. We're serving student made BBQ courtside all weekend. Limited stock!",
     link: "/tipoff",
   },
   {
     title: "Tip-Off: Championship Saturday",
     date: "2026-12-12",
-    time: "Until around 7:00 PM",
+    time: "12:00 PM until sellout",
     location: "Delaware County Christian School",
-    description: "Grab a plate between games and stay for the finals.",
+    description: "Grab a plate between games and stay for the finals. Limited stock!",
     link: "/tipoff",
   },
 ];

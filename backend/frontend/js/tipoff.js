@@ -1,24 +1,28 @@
 // ============================================================
 //  TIP-OFF — edit these values to update the /tipoff page.
-//  start / end: ISO date-time with the Eastern offset (-05:00).
+//  Each day: start = when we start serving (ISO date-time, Eastern -05:00),
+//            end = when the page stops saying "serving now" for that day.
+//  The countdown always points at the next day's start.
 //  logo: path to the tournament logo (e.g. "/assets/tipoff-logo.png"),
 //        or "" to show the built-in basketball graphic.
 // ============================================================
 const TIPOFF = {
-  start: "2026-12-11T15:30:00-05:00",
-  end: "2026-12-12T19:00:00-05:00",
   logo: "",
   days: [
     {
       day: "Friday",
       date: "December 11",
-      time: "Tip-off at 3:30 PM",
+      time: "3:00 PM until sellout",
+      start: "2026-12-11T15:00:00-05:00",
+      end: "2026-12-11T23:59:00-05:00",
       description: "Opening round. We fire up the smoker the moment the first ball goes up.",
     },
     {
       day: "Saturday",
       date: "December 12",
-      time: "All day until around 7:00 PM",
+      time: "12:00 PM until sellout",
+      start: "2026-12-12T12:00:00-05:00",
+      end: "2026-12-12T23:59:00-05:00",
       description: "Championship Saturday. Grab a plate between games and stay for the finals.",
     },
   ],
@@ -26,8 +30,10 @@ const TIPOFF = {
 // ============================================================
 
 (function initTipoff() {
-  const start = new Date(TIPOFF.start).getTime();
-  const end = new Date(TIPOFF.end).getTime();
+  const windows = TIPOFF.days.map(d => ({
+    start: new Date(d.start).getTime(),
+    end: new Date(d.end).getTime(),
+  }));
 
   const esc = s => String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -45,7 +51,8 @@ const TIPOFF = {
       <div class="day-card-number">${String(i + 1).padStart(2, '0')}</div>
       <p class="uppercase tracking-[0.2em] text-xs font-bold text-hoop mb-2">Day ${i + 1}</p>
       <h3 class="font-display text-3xl md:text-4xl mb-1">${esc(d.day)}</h3>
-      <p class="font-semibold text-hs-green mb-4">${esc(d.date)} &bull; ${esc(d.time)}</p>
+      <p class="font-semibold text-hs-green mb-3">${esc(d.date)} &bull; ${esc(d.time)}</p>
+      <span class="stock-pill mb-4">Limited Stock</span>
       <p class="text-gray-700 leading-relaxed">${esc(d.description)}</p>
     </div>`).join('');
 
@@ -70,19 +77,20 @@ const TIPOFF = {
   function tick() {
     const now = Date.now();
 
-    if (now >= end) {
+    if (windows.some(w => now >= w.start && now < w.end)) {
+      showOnly(els.live);
+      return;
+    }
+
+    const next = windows.find(w => now < w.start);
+    if (!next) {
       showOnly(els.over);
       clearInterval(timer);
       return;
     }
 
-    if (now >= start) {
-      showOnly(els.live);
-      return;
-    }
-
     showOnly(els.countdown);
-    const total = Math.floor((start - now) / 1000);
+    const total = Math.floor((next.start - now) / 1000);
     els.days.textContent = pad(Math.floor(total / 86400));
     els.hours.textContent = pad(Math.floor((total % 86400) / 3600));
     els.minutes.textContent = pad(Math.floor((total % 3600) / 60));

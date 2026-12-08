@@ -15,7 +15,7 @@ const TIPOFF = {
       time: "3:00 PM until sellout",
       start: "2026-12-11T15:00:00-05:00",
       end: "2026-12-11T23:59:00-05:00",
-      description: "Opening round. We fire up the smoker the moment the first ball goes up.",
+      description: "Opening round. Come hungry and grab a plate before the first game.",
     },
     {
       day: "Saturday",

@@ -32,7 +32,6 @@ const EVENTS = [
     time: "3:00 PM until sellout",
     location: "Student Union Snack Bar",
     description: "Day one of the DC Invitational. We're serving student made BBQ at the Student Union snack bar all weekend. Limited stock!",
-    link: "/tipoff",
   },
   {
     title: "Tip-Off: Championship Saturday",
@@ -40,7 +39,6 @@ const EVENTS = [
     time: "12:00 PM until sellout",
     location: "Student Union Snack Bar",
     description: "Grab a plate between games and stay for the finals. Limited stock!",
-    link: "/tipoff",
   },
 ];
 // ============================================================

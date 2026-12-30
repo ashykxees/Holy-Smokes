@@ -6,39 +6,11 @@
 // ============================================================
 const EVENTS = [
   {
-    title: "Homecoming Football Game",
-    date: "2026-10-09",
-    time: "Game Night",
-    location: "Glen Mills School",
-    description: "We're serving Holy Smokes BBQ at the homecoming game. Limited stock — come early!",
-  },
-  {
-    title: "Homecoming Showcase",
-    date: "2026-10-10",
-    time: "12:00 PM – 2:00 PM",
-    location: "DC Softball Field",
-    description: "Free samples and info about Holy Smokes. Stop by and meet the team.",
-  },
-  {
-    title: "Freshman Social",
-    date: "2026-10-22",
-    time: "5:30",
-    location: "Delaware County Christian School",
-    description: "We're catering the Freshman class' social!",
-  },
-  {
-    title: "Tip-Off: DC Invitational Basketball Tournament",
-    date: "2026-12-11",
-    time: "3:00 PM until sellout",
-    location: "Student Union Snack Bar",
-    description: "Day one of the DC Invitational. We're serving student made BBQ at the Student Union snack bar all weekend. Limited stock!",
-  },
-  {
-    title: "Tip-Off: Championship Saturday",
-    date: "2026-12-12",
-    time: "12:00 PM until sellout",
-    location: "Student Union Snack Bar",
-    description: "Grab a plate between games and stay for the finals. Limited stock!",
+    title: "DC Powderpuff",
+    date: "2027-5-21",
+    time: "4:30",
+    location: "Upper Campus",
+    description: "We're serving Holy Smokes BBQ at the Powderpuff game. Limited stock — come early!",
   },
 ];
 // ============================================================
